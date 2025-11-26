@@ -1,0 +1,33 @@
+## ---------- Cut-pursuit Segmentation -------------------------
+cutpursuit:
+  # Features used for segmentation
+  feature_names:
+    - verticality
+    - linearity
+
+  # Nearest-neighbor graph construction
+  n_neighbors: 10
+  search_radius: 0.35
+
+  # Minimum number of points per initial superpoint
+  min_points: 5
+
+  # Cut Pursuit optimization weights
+  cp_lambda: 0.08
+  w_rgb: 8.0
+  w_geof: 10.0
+
+  # Additional options
+  return_n_sp: false
+  apply_merging: true
+
+
+## ---------- Superpoint Merging -------------------------
+merge_superpoints:
+  min_size: 30        # Minimum cluster size to keep
+  k_neighbors: 10     # KNN used in new region-growing merge
+
+
+  ## ---------- L1-Medial Skeletonization -------------------------
+  L1_medial:
+    min_points_per_superpoint: 30 # Minimum number of points in a superpoint to create L1 skeleton
