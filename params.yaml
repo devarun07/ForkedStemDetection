@@ -28,6 +28,31 @@ merge_superpoints:
   k_neighbors: 10     # KNN used in new region-growing merge
 
 
-  ## ---------- L1-Medial Skeletonization -------------------------
-  L1_medial:
-    min_points_per_superpoint: 30 # Minimum number of points in a superpoint to create L1 skeleton
+## ---------- L1-Medial Skeletonization -------------------------
+L1_medial:
+  min_points_per_superpoint: 30 # Minimum number of points in a superpoint to create L1 skeleton
+
+
+## ----------- Superpoints Region Adjacency Graph ---------------
+region_adjacency_graph:
+  k_boundary: 12 
+  frac_thresh: 0.3
+  k_region: 20
+  
+
+## ----------- Uniform Voxelization -----------------------------
+uniform_voxelization:
+  voxel_size: 0.5  # size of each voxel
+  min_points_per_voxel: 2 # minimum points needed inside a voxel
+
+
+## ----------- Skeleton Graph -----------------------------------
+skeleton_graph:
+  max_edge_length: 1.2 # maximum allowed edge length in the node graph
+  scale: true # Penalizes x,y and z distances differently if true
+  support_radius: 0.2 # radius around edge midpoint to check for support points
+  segment_frac: 0.6 # fraction of the segment to keep (default 0.6 -> central 60%), i.e, 60 % length of the segment in the center
+  min_support: 1 # minimum number of supporting points required to keep an edge
+  n_child_nodes_needed_for_fork:
+  min_path_length_threshold: 
+
