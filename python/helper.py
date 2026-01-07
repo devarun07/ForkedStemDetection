@@ -118,3 +118,5 @@ def visualize_points_and_skeleton(
     o3d.visualization.draw_geometries_with_animation_callback(geometries, _draw)
 
 
+
+

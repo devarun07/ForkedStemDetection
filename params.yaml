@@ -53,6 +53,13 @@ skeleton_graph:
   support_radius: 0.2 # radius around edge midpoint to check for support points
   segment_frac: 0.6 # fraction of the segment to keep (default 0.6 -> central 60%), i.e, 60 % length of the segment in the center
   min_support: 1 # minimum number of supporting points required to keep an edge
-  n_child_nodes_needed_for_fork:
-  min_path_length_threshold: 
+  n_child_nodes_needed_for_fork: 2 # number of incoming edges needed to be considered as fork node
+  min_path_length_threshold: 4 # minimum length of each fork path (eliminate small fork branches)
 
+
+## ------------ Segment Extraction -------------------------------
+segment_extraction:
+  z_percentile: 0.9 # quantile for selecting top region (e.g., top 10% points as candidate top points) 
+  eps: 0.2 # DBSCAN (The maximum distance between two samples for one to be considered as in the neighborhood of the other)
+  min_samples: 3 # DBSCAN The number of samples (or total weight) in a neighborhood for a point to be considered as a core point.
+  radius: 0.1 # radius threshold (meters) around the skeleton path to be included as trunk points

@@ -6,6 +6,7 @@ class SkeletonGraph:
     def __init__(self, G, node_positions):
         self.G = G
         self.node_positions = node_positions
+        
 
     def find_fork_nodes(self, n_child_nodes_needed_for_fork, min_path_length_threshold):
 
