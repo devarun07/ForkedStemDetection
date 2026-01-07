@@ -1,2 +1,3 @@
 Scripts/.venv/*
 *.pyc
+python/.venv/*
